@@ -63,7 +63,7 @@ const Pricing: React.FC = () => {
                />
                <ServiceCard 
                   title="Sportello Digitale" 
-                  price="da 20€"
+                  price="da 25€"
                   items={["Prestazione singola: 20€", "Pacchetto 3 servizi: 50€", "Supporto SPID, CIE, PagoPA", "Accesso servizi pubblici"]}
                   bg="bg-white"
                />

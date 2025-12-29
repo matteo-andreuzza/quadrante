@@ -10,7 +10,7 @@ import {
     NavigationMenuTrigger,
 } from "./navigation-menu";
 import { Menu, MoveRight, X } from "lucide-react";
-import { QuadranteLogo } from "../IconComponents";
+import logoImage from '../../media/logo.png';
 
 // Custom Link component to replace next/link for this environment
 const Link = React.forwardRef<HTMLAnchorElement, any>(({ href, children, className, onClick, ...props }, ref) => (
@@ -158,10 +158,7 @@ function Header1() {
                 </div>
                 <div className="flex lg:justify-center items-center">
                     <Link href="#" onClick={(e: any) => handleScroll(e, '#')} className="flex items-center gap-2 group">
-                        <div className="relative">
-                            <QuadranteLogo className="h-9 w-9 text-slate-900 group-hover:text-blue-600 transition-colors duration-300" />
-                        </div>
-                        <p className="font-bold text-xl tracking-tight text-slate-900 group-hover:text-blue-900 transition-colors">Quadrante</p>
+                        <img src={logoImage} alt="Quadrante" className="h-14 md:h-16 lg:h-20 w-auto object-contain" />
                     </Link>
                 </div>
                 <div className="flex justify-end w-full gap-4">

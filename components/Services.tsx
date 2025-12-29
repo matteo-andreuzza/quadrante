@@ -24,7 +24,7 @@ const services = [
   },
   {
     name: 'Agenda 2030',
-    description: 'Ci ispiriamo agli obbiettivi 4, 9 e 10: Istruzione di qualità, Innovazione e Riduzione delle disuguaglianze tramite l\'inclusione digitale.',
+    description: 'Allineamento agli SDGs 4, 9 e 10: Istruzione di qualità, Innovazione e Riduzione delle disuguaglianze tramite l\'inclusione digitale',
     icon: Sparkles,
     color: 'bg-violet-600'
   },

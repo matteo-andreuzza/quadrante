@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { QuadranteLogo } from './IconComponents';
+import logoImage from '../media/onlylogo.png';
 
 const navLinks = [
   { name: 'Chi Siamo', href: '#about' },
@@ -39,10 +40,10 @@ const Footer: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
           <div className="flex justify-center md:justify-start md:order-1">
             <a href="#" onClick={(e) => handleNavClick(e, '#')} className="flex items-center space-x-3 group">
-              <div className="bg-slate-900 p-2 rounded-lg group-hover:bg-slate-800 transition-colors">
-                 <QuadranteLogo className="h-8 w-8 text-white" />
-              </div>
-              <span className="text-2xl font-bold text-white tracking-tight">Quadrante</span>
+                <div className="bg-slate-900 p-2 rounded-lg group-hover:bg-slate-800 transition-colors flex items-center">
+                  <img src={logoImage} alt="Quadrante" className="h-8 w-auto object-contain" />
+                </div>
+                <span className="text-2xl font-bold text-white tracking-tight">Quadrante</span>
             </a>
           </div>
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-4 md:order-2">

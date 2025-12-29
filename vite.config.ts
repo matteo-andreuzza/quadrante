@@ -8,6 +8,7 @@ export default defineConfig(({ mode }) => {
       server: {
         port: 3000,
         host: '0.0.0.0',
+        allowedHosts: ["24154d2e7376.ngrok-free.app"],
       },
       plugins: [react()],
       define: {

@@ -4,17 +4,17 @@ import React from 'react';
 const teamMembers = [
   {
     name: 'Hoan Piaser',
-    role: 'Founder & CEO',
-    description: 'Guida la direzione strategica dell’azienda, sviluppa nuove opportunità di business e definisce la visione a lungo termine dei servizi digitali.',
+    role: 'Cofounder & CEO',
+    description: 'Guida la direzione strategica e il marketing dell’azienda, sviluppa nuove opportunità di business e definisce la visione a lungo termine dei servizi digitali.',
   },
   {
     name: 'Nicolò Martorana',
-    role: 'COO',
+    role: 'Cofounder & COO',
     description: 'Coordina le operazioni e la gestione dei progetti, garantendo organizzazione, efficienza e un dialogo chiaro tra team tecnico e clienti.',
   },
   {
     name: 'Matteo Andreuzza',
-    role: 'CTO',
+    role: 'Cofounder & CTO',
     description: 'Responsabile dell’innovazione tecnologica, supervisiona lo sviluppo dei prodotti digitali e assicura qualità, sicurezza e affidabilità delle soluzioni.',
   },
 ];

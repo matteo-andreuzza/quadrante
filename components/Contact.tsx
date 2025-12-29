@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Mail, MapPin, Clock, Send, CheckCircle, Sparkles, AlertCircle } from 'lucide-react';
 
 const Contact: React.FC = () => {
@@ -11,6 +11,15 @@ const Contact: React.FC = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'fallback' | 'error'>('idle');
+  const isMountedRef = useRef(true);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    return () => {
+      isMountedRef.current = false;
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -19,7 +28,7 @@ const Contact: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isSubmitting) return;
+    if (isSubmitting || !isMountedRef.current) return;
 
     setIsSubmitting(true);
     setStatus('idle');
@@ -48,14 +57,17 @@ const Contact: React.FC = () => {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
 
-        setStatus('success');
-        setFormData({ name: '', email: '', subject: '', message: '' });
+        if (isMountedRef.current) {
+          setStatus('success');
+          setFormData({ name: '', email: '', subject: '', message: '' });
+          setIsSubmitting(false);
+        }
 
     } catch (error: any) {
         console.error("Form submission error:", error);
-        handleFallback();
-    } finally {
-        setIsSubmitting(false);
+        if (isMountedRef.current) {
+          handleFallback();
+        }
     }
   };
 
@@ -72,9 +84,18 @@ Messaggio:
 ${formData.message}
         `.trim();
         
-        window.location.href = `mailto:${recipientEmail}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+        // Update UI state first
+        if (isMountedRef.current) {
+          setStatus('fallback');
+          setIsSubmitting(false);
+        }
         
-        setStatus('fallback');
+        // Small delay to allow UI to update before navigation (critical for mobile)
+        timeoutRef.current = setTimeout(() => {
+          if (isMountedRef.current) {
+            window.location.href = `mailto:${recipientEmail}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+          }
+        }, 100);
   };
 
   return (
@@ -114,7 +135,7 @@ ${formData.message}
                <ContactCard 
                  icon={Mail}
                  title="Email & Supporto"
-                 content="adverse.clownfish.esfd@mask.me"
+                 content="quadrante@altervista.org"
                  subtext="Rispondiamo solitamente in meno di 24h"
                  copyableText="quadrante@altervista.org"
                />

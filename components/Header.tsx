@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
-import { QuadranteLogo, Bars3Icon, XMarkIcon } from './IconComponents';
+import { Bars3Icon, XMarkIcon } from './IconComponents';
+import logoImage from '../media/logo.png';
 
 const navLinks = [
   { name: 'Chi Siamo', href: '#about' },
@@ -67,9 +68,12 @@ const Header: React.FC = () => {
     <header className="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
-          <a href="#" onClick={(e) => handleNavClick(e, '#')} className="flex items-center space-x-2 text-gray-900">
-            <QuadranteLogo className="h-8 w-8" />
-            <span className="text-2xl font-bold">Quadrante</span>
+          <a href="#" onClick={(e) => handleNavClick(e, '#')} className="flex items-center">
+            <img 
+              src={logoImage} 
+              alt="Quadrante Logo" 
+              className="h-12 w-auto object-contain"
+            />
           </a>
           
           <div className="hidden md:flex items-center space-x-4">
